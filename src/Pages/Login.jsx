@@ -1,6 +1,11 @@
-import React from 'react';
+import React, { use } from 'react';
+import { AuthContext } from '../Contexts/AuthContext/AuthContext';
+import { Link } from 'react-router';
 
 const Login = () => {
+
+    const authInfo = use(AuthContext);
+    console.log(authInfo);
 
     const handleCreateUser = (e) => {
         e.preventDefault();
@@ -13,6 +18,7 @@ const Login = () => {
 
     return (
         <div className='max-w-[1280px] mx-auto flex justify-center items-center mt-30'>
+
             <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl">
                 <div className="card-body">
                     <form onSubmit={handleCreateUser}>
