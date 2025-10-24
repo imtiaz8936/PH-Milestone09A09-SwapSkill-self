@@ -4,6 +4,7 @@ import Home from "../Pages/Home";
 import Profile from "../Pages/Profile";
 import Register from "../Pages/Register";
 import Login from "../Pages/Login";
+import PrivateRoute from "./PrivateRoute";
 
 export const router = createBrowserRouter([
     {
@@ -16,7 +17,9 @@ export const router = createBrowserRouter([
             },
             {
                 path: '/profile',
-                Component: Profile
+                element: <PrivateRoute>
+                    <Profile></Profile>
+                </PrivateRoute>
             },
             {
                 path: '/auth/register',
