@@ -1,7 +1,7 @@
 import React, { use } from 'react';
 import SkillCard from './SkillCard';
 
-const skillsPromise = fetch('./skillSwap.json').then(res => res.json());
+const skillsPromise = fetch('../skillSwap.json').then(res => res.json());
 
 
 const LoadSkills = () => {
@@ -12,9 +12,9 @@ const LoadSkills = () => {
             skills
             <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 place-items-center'>
                 {
-                skills.map(skill => <SkillCard key={skill.skillId}
-                    skill={skill}></SkillCard>)
-            }
+                    skills.map(skill => <SkillCard key={skill.skillId}
+                        skill={skill}></SkillCard>)
+                }
             </div>
         </div>
     );

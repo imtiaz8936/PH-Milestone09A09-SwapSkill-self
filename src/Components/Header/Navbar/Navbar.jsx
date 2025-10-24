@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, NavLink } from 'react-router';
 import './Navbar.css'
 import logo from '../../../assets/logo4.png'
+import userImg from '../../../assets/userIcon.png'
 
 const Navbar = () => {
     const navLinks = <>
@@ -32,6 +33,7 @@ const Navbar = () => {
                 </div>
                 {
                     user ? <div className="navbar-end gap-4">
+                        <img className='w-14 h-14 rounded-full' src={userImg} alt="" />
                         <Link to='/auth/login' className="btn btn-primary text-[16px]">Log In</Link>
                         <Link to='/auth/register' className="btn btn-primary text-[16px]">Register</Link>
                     </div>

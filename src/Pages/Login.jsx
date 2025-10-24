@@ -4,24 +4,30 @@ import { Link } from 'react-router';
 
 const Login = () => {
 
-    const authInfo = use(AuthContext);
-    console.log(authInfo);
+    const { userLogin } = use(AuthContext);
+    // console.log(authInfo);
 
-    const handleCreateUser = (e) => {
+    const handleLogin = (e) => {
         e.preventDefault();
         const form = e.target;
         const email = form.email.value;
         const password = form.password.value;
-        console.log(email,password);
+        userLogin(email, password)
+            .then((userCredential) => {
+                console.log('user logged in')
+                console.log(userCredential.user);
+            })
+            .catch((error) => {
+                console.log(error);
+            });
 
     }
 
     return (
-        <div className='max-w-[1280px] mx-auto flex justify-center items-center mt-30'>
-
+        <div className='max-w-7xl mx-auto flex justify-center items-center mt-30'>
             <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl">
                 <div className="card-body">
-                    <form onSubmit={handleCreateUser}>
+                    <form onSubmit={handleLogin}>
                         <fieldset className="fieldset">
                             <label className="label">Email</label>
                             <input type="email" name='email' className="input" placeholder="Email" />

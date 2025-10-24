@@ -1,16 +1,17 @@
-import { createUserWithEmailAndPassword } from 'firebase/auth';
-import React from 'react';
-import { auth } from '../Firebase/firebase.config';
+import React, { use } from 'react';
 import { Link } from 'react-router';
+import { AuthContext } from '../Contexts/AuthContext/AuthContext';
 
 const Register = () => {
+
+    const { createUser } = use(AuthContext);
 
     const handleCreateUser = (e) => {
         e.preventDefault();
         const form = e.target;
         const email = form.email.value;
         const password = form.password.value;
-        createUserWithEmailAndPassword(auth, email, password)
+        createUser(email, password)
             .then((userCredential) => {
                 console.log('user created')
                 console.log(userCredential.user);
