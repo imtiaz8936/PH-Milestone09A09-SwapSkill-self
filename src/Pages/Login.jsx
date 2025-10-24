@@ -1,12 +1,14 @@
 import React, { use } from 'react';
 import { AuthContext } from '../Contexts/AuthContext/AuthContext';
-import { Link } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import toast from 'react-hot-toast';
 
 const Login = () => {
 
     const { userLogin, setUser } = use(AuthContext);
     // console.log(authInfo);
+    const location = useLocation();
+    const navigate = useNavigate();
 
     const handleLogin = (e) => {
         e.preventDefault();
@@ -18,6 +20,7 @@ const Login = () => {
                 toast.success('You Successfully Logged In SWAPSKILL');
                 console.log(userCredential.user);
                 setUser(userCredential.user);
+                navigate(location.state || '/');
             })
             .catch((error) => {
                 toast.error(error);
