@@ -1,18 +1,33 @@
-import React from 'react';
+import React, { use } from 'react';
 import { Link, NavLink } from 'react-router';
 import './Navbar.css'
 import logo from '../../../assets/logo4.png'
 import userImg from '../../../assets/userIcon.png'
+import { AuthContext } from '../../../Contexts/AuthContext/AuthContext';
+import toast from 'react-hot-toast';
 
 const Navbar = () => {
+
+    const { user, userLogout } = use(AuthContext);
+
+    const handleLogout = () => {
+        userLogout()
+            .then(() => {
+                toast.success('You Logged Out From SWAPSKILL');
+            })
+            .catch((error) => {
+                toast.error(error);
+            });
+    }
+
     const navLinks = <>
         <NavLink to='/' className={({ isActive }) => `${isActive ? 'active-link' : ''}`}><li className='font-bold text-white text-[16px]'>Home</li></NavLink>
         <NavLink to='/profile' className={({ isActive }) => `${isActive ? 'active-link' : ''}`}><li className='font-bold text-white text-[16px]'>My Profile</li></NavLink>
     </>
-    const user = true;
+
     return (
         <div className='bg-[#002434]'>
-            <div className="navbar max-w-[1280px] mx-auto">
+            <div className="navbar max-w-7xl mx-auto">
                 <div className="navbar-start">
                     <div className="dropdown">
                         <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -32,13 +47,15 @@ const Navbar = () => {
                     </ul>
                 </div>
                 {
-                    user ? <div className="navbar-end gap-4">
-                        <img className='w-14 h-14 rounded-full' src={userImg} alt="" />
-                        <Link to='/auth/login' className="btn btn-primary text-[16px]">Log In</Link>
-                        <Link to='/auth/register' className="btn btn-primary text-[16px]">Register</Link>
-                    </div>
-                        : <div className="navbar-end">
-                            <Link to='/auth/login' className="btn btn-primary text-[16px]">Log Out</Link>
+                    user ?
+                        <div className="navbar-end gap-4">
+                            <img className='w-14 h-14 rounded-full' src={userImg} alt="" />
+                            <Link to='/auth/login' onClick={handleLogout} className="btn btn-primary text-[16px]">Log Out</Link>
+                        </div>
+                        :
+                        <div className="navbar-end gap-4">
+                            <Link to='/auth/login' className="btn btn-primary text-[16px]">Log In</Link>
+                            <Link to='/auth/register' className="btn btn-primary text-[16px]">Register</Link>
                         </div>
                 }
             </div>

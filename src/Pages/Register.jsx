@@ -1,6 +1,7 @@
 import React, { use } from 'react';
 import { Link } from 'react-router';
 import { AuthContext } from '../Contexts/AuthContext/AuthContext';
+import toast from 'react-hot-toast';
 
 const Register = () => {
 
@@ -13,17 +14,17 @@ const Register = () => {
         const password = form.password.value;
         createUser(email, password)
             .then((userCredential) => {
-                console.log('user created')
+                toast.success('You Successfully Registered in SWAPSKILL')
                 console.log(userCredential.user);
             })
             .catch((error) => {
-                console.log(error);
+                toast.error(error);
             });
 
     }
 
     return (
-        <div className='max-w-[1280px] mx-auto flex justify-center items-center mt-30'>
+        <div className='max-w-7xl mx-auto flex justify-center items-center mt-30'>
             <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl">
                 <div className="card-body">
                     <form onSubmit={handleCreateUser}>

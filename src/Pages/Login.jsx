@@ -1,10 +1,11 @@
 import React, { use } from 'react';
 import { AuthContext } from '../Contexts/AuthContext/AuthContext';
 import { Link } from 'react-router';
+import toast from 'react-hot-toast';
 
 const Login = () => {
 
-    const { userLogin } = use(AuthContext);
+    const { userLogin, setUser } = use(AuthContext);
     // console.log(authInfo);
 
     const handleLogin = (e) => {
@@ -14,11 +15,12 @@ const Login = () => {
         const password = form.password.value;
         userLogin(email, password)
             .then((userCredential) => {
-                console.log('user logged in')
+                toast.success('You Successfully Logged In SWAPSKILL');
                 console.log(userCredential.user);
+                setUser(userCredential.user);
             })
             .catch((error) => {
-                console.log(error);
+                toast.error(error);
             });
 
     }
