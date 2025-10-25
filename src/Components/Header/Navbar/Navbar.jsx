@@ -49,7 +49,14 @@ const Navbar = () => {
                 {
                     user ?
                         <div className="navbar-end gap-4">
-                            <img className='w-14 h-14 rounded-full' src={userImg} alt="" />
+                            <button className="" popoverTarget="popover-1" style={{ anchorName: "--anchor-1" } /* as React.CSSProperties */}>
+                                <img className='w-14 h-14 rounded-full' src={userImg} alt="" />
+                            </button>
+                            <div className="dropdown menu w-52 rounded-box bg-base-100 shadow-sm"
+                                popover="auto" id="popover-1" style={{ positionAnchor: "--anchor-1" } /* as React.CSSProperties */}>
+                                <h2 className="text-xl font-semibold">{user.displayName}</h2>
+                                <p className="text-black">{user.email}</p>
+                            </div>
                             <Link to='/auth/login' onClick={handleLogout} className="btn btn-primary text-[16px]">Log Out</Link>
                         </div>
                         :
