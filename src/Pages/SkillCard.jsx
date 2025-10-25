@@ -1,7 +1,8 @@
 import React from 'react';
+import { Link } from 'react-router';
 
 const SkillCard = ({ skill }) => {
-    const { image, skillName, rating, price } = skill;
+    const { image, skillName, rating, price, skillId } = skill;
 
     return (
         <div className="max-w-sm w-3xl bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
@@ -23,9 +24,10 @@ const SkillCard = ({ skill }) => {
                     <p className="text-sm font-semibold">${price}</p>
                 </div>
 
-                <button className="w-full bg-blue-600 text-white py-2 px-4 rounded-lg font-medium hover:bg-blue-700 transition duration-300">
+                <Link to={`/skill-details/${skillId}`}><button className="w-full bg-blue-600 text-white py-2 px-4 cursor-pointer rounded-lg font-medium hover:bg-blue-700 transition duration-300">
                     View Details
-                </button>
+                    </button>
+                </Link>
             </div>
         </div>
     );

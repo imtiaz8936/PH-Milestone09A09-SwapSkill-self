@@ -1,21 +1,40 @@
 import React, { use } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { AuthContext } from '../Contexts/AuthContext/AuthContext';
 import toast from 'react-hot-toast';
+import { DotLoader } from 'react-spinners';
 
 const Register = () => {
 
-    const { createUser } = use(AuthContext);
+    const { createUser, updateProfileFunc, setUser, loading } = use(AuthContext);
+    const navigate = useNavigate();
 
     const handleCreateUser = (e) => {
         e.preventDefault();
         const form = e.target;
+        const displayName = form.name?.value;
+        const photoURL = form.photoURL?.value;
         const email = form.email.value;
         const password = form.password.value;
         createUser(email, password)
             .then((userCredential) => {
-                toast.success('You Successfully Registered in SWAPSKILL')
-                console.log(userCredential.user);
+                if (loading) {
+                    return (
+                        <div className='flex justify-center items-center mt-30'>
+                            <DotLoader />
+                        </div>
+                    );
+                }
+                updateProfileFunc(displayName, photoURL)
+                    .then(() => {
+                        console.log(userCredential.user);
+                        setUser(null);
+                        toast.success('You Successfully Registered in SWAPSKILL');
+                        navigate('/auth/login');
+                    })
+                    .catch((error) => {
+                        toast.error(error);
+                    });
             })
             .catch((error) => {
                 toast.error(error);
@@ -34,7 +53,7 @@ const Register = () => {
                             <label className="label text-semibold text-[16px]">Email</label>
                             <input type="email" name='email' className="input" placeholder="Email" />
                             <label className="label text-semibold text-[16px]">PhotoURL</label>
-                            <input type="text" name='PhotoURL' className="input" placeholder="PhotoURL" />
+                            <input type="text" name='photoURL' className="input" placeholder="PhotoURL" />
                             <label className="label text-semibold text-[16px]">Password</label>
                             <input type="password" name='password' className="input" placeholder="Password" />
                             <div>

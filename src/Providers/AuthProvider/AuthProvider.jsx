@@ -4,19 +4,27 @@ import {
     createUserWithEmailAndPassword,
     onAuthStateChanged,
     signInWithEmailAndPassword,
-    signOut
+    signOut,
+    updateProfile
 } from 'firebase/auth';
 import { auth } from '../../Firebase/firebase.config';
 
 const AuthProvider = ({ children }) => {
 
     const [user, setUser] = useState(null);
-    const [loading, setLoading] = useState(true);  
+    const [loading, setLoading] = useState(true);
     console.log(user);
 
     const createUser = (email, password) => {
         setLoading(true);
         return createUserWithEmailAndPassword(auth, email, password);
+    }
+
+    const updateProfileFunc = (displayName, photoURL) => {
+        return updateProfile(auth.currentUser, {
+            displayName,
+            photoURL,
+        });
     }
 
     const userLogin = (email, password) => {
@@ -45,6 +53,7 @@ const AuthProvider = ({ children }) => {
         loading,
         setLoading,
         createUser,
+        updateProfileFunc,
         userLogin,
         userLogout,
     }

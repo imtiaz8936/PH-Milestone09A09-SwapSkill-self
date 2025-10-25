@@ -8,7 +8,7 @@ const LoadSkills = () => {
     const skills = use(skillsPromise);
     console.log(skills)
     return (
-        <div className='max-w-[1280px] mx-auto px-4 md:px-4 lg:px-0'>
+        <div className='max-w-7xl mx-auto px-4 md:px-4 lg:px-0'>
             skills
             <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 place-items-center'>
                 {

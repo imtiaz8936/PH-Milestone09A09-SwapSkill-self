@@ -2,7 +2,7 @@ import React, { use } from 'react';
 import { Link, NavLink } from 'react-router';
 import './Navbar.css'
 import logo from '../../../assets/logo4.png'
-import userImg from '../../../assets/userIcon.png'
+// import userImg from '../../../assets/userIcon.png'
 import { AuthContext } from '../../../Contexts/AuthContext/AuthContext';
 import toast from 'react-hot-toast';
 
@@ -23,6 +23,7 @@ const Navbar = () => {
     const navLinks = <>
         <NavLink to='/' className={({ isActive }) => `${isActive ? 'active-link' : ''}`}><li className='font-bold text-white text-[16px]'>Home</li></NavLink>
         <NavLink to='/profile' className={({ isActive }) => `${isActive ? 'active-link' : ''}`}><li className='font-bold text-white text-[16px]'>My Profile</li></NavLink>
+        <NavLink to='/booked-skills' className={({ isActive }) => `${isActive ? 'active-link' : ''}`}><li className='font-bold text-white text-[16px]'>My Booking</li></NavLink>
     </>
 
     return (
@@ -49,11 +50,11 @@ const Navbar = () => {
                 {
                     user ?
                         <div className="navbar-end gap-4">
-                            <button className="" popoverTarget="popover-1" style={{ anchorName: "--anchor-1" } /* as React.CSSProperties */}>
-                                <img className='w-14 h-14 rounded-full' src={userImg} alt="" />
+                            <button className="" popoverTarget="popover-1" style={{ anchorName: "--anchor-1" }}>
+                                <img className='w-14 h-14 rounded-full' src={user.photoURL} alt="" />
                             </button>
                             <div className="dropdown menu w-52 rounded-box bg-base-100 shadow-sm"
-                                popover="auto" id="popover-1" style={{ positionAnchor: "--anchor-1" } /* as React.CSSProperties */}>
+                                popover="auto" id="popover-1" style={{ positionAnchor: "--anchor-1" }}>
                                 <h2 className="text-xl font-semibold">{user.displayName}</h2>
                                 <p className="text-black">{user.email}</p>
                             </div>
