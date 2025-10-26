@@ -9,6 +9,7 @@ const Profile = () => {
 
     return (
         <div className='flex flex-col justify-center items-center mt-24'>
+            <title>My-Profile</title>
             <h1 className='font-bold text-4xl mb-14'>Your Profile Information</h1>
             <div className='rounded-xl shadow-xl bg-white p-6 space-y-4'>
                 <img src={user.photoURL || dummyPhotoURL} className='rounded-xl' alt="user-image" />

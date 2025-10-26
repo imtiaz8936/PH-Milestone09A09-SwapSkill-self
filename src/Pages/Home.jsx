@@ -7,6 +7,7 @@ import UsersFeedback from './UsersFeedback';
 const Home = () => {
     return (
         <div>
+            <title>Home</title>
             <SwiperSlider></SwiperSlider>
             <HowItWorks></HowItWorks>
             <LoadSkills></LoadSkills>

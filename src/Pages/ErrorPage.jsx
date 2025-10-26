@@ -7,6 +7,7 @@ import { Link } from 'react-router';
 const ErrorPage = () => {
     return (
         <div>
+            <title>Error | 404</title>
             <Navbar></Navbar>
             <div className='max-w-7xl mx-auto my-10 p-3 md:p-0 lg:p-0'>
                 <div className='flex flex-col items-center'>
