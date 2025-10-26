@@ -41,7 +41,7 @@ const Navbar = () => {
                             {navLinks}
                         </ul>
                     </div>
-                    <Link to='/'><img className='h-16 bg-[#f5f5f5]' src={logo} alt="" /></Link>
+                    <Link to='/'><img className='h-16' src={logo} alt="" /></Link>
                 </div>
                 <div className="navbar-center hidden lg:flex">
                     <ul className="menu menu-horizontal px-1 space-x-4">

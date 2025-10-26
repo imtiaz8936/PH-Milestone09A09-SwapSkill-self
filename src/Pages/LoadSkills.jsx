@@ -9,7 +9,7 @@ const LoadSkills = () => {
     console.log(skills)
     return (
         <div className='max-w-7xl mx-auto px-4 md:px-4 lg:px-0'>
-            <div className='text-center my-20'>
+            <div className='text-center my-10'>
                 <h1 className='font-bold text-5xl mb-4'>Explore Popular Skills</h1>
             </div>
 
