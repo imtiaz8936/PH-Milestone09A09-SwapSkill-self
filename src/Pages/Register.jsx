@@ -1,12 +1,15 @@
-import React, { use } from 'react';
+import React, { use, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { AuthContext } from '../Contexts/AuthContext/AuthContext';
 import toast from 'react-hot-toast';
 import { DotLoader } from 'react-spinners';
 import { FcGoogle } from 'react-icons/fc';
+import { FaEye } from 'react-icons/fa';
+import { IoEyeOff } from 'react-icons/io5';
 
 const Register = () => {
 
+    const [show, setShow] = useState(false);
     const { createUser, updateProfileFunc, userSignInWithGoogle, setUser, loading } = use(AuthContext);
     const navigate = useNavigate();
 
@@ -68,8 +71,23 @@ const Register = () => {
                             <input type="email" name='email' className="input" placeholder="Email" />
                             <label className="label text-semibold text-[16px]">PhotoURL</label>
                             <input type="text" name='photoURL' className="input" placeholder="PhotoURL" />
-                            <label className="label text-semibold text-[16px]">Password</label>
-                            <input type="password" name='password' className="input" placeholder="Password" />
+                            <div className="relative">
+                                <label className="label text-semibold text-[16px]">
+                                    Password
+                                </label>
+                                <input
+                                    type={show ? "text" : "password"}
+                                    name="password"
+                                    placeholder="Password"
+                                    className="input"
+                                />
+                                <span
+                                    onClick={() => setShow(!show)}
+                                    className="absolute right-6 top-9 cursor-pointer z-50"
+                                >
+                                    {show ? <IoEyeOff size={20} /> : <FaEye size={20} />}
+                                </span>
+                            </div>
                             <div>
                                 <p className='flex flex-inline gap-4 font-semibold text-[14px]'>Already have an account?
                                     <Link to='/auth/login' className='text-red-500 underline'>Login</Link>

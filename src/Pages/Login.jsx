@@ -3,9 +3,13 @@ import { AuthContext } from '../Contexts/AuthContext/AuthContext';
 import { Link, useLocation, useNavigate } from 'react-router';
 import toast from 'react-hot-toast';
 import { FcGoogle } from 'react-icons/fc';
+import { useState } from 'react';
+import { IoEyeOff } from 'react-icons/io5';
+import { FaEye } from 'react-icons/fa';
 
 const Login = () => {
 
+    const [show, setShow] = useState(false);
     const { userLogin, setUser, userSignInWithGoogle } = use(AuthContext);
     // console.log(authInfo);
     const location = useLocation();
@@ -50,8 +54,23 @@ const Login = () => {
                         <fieldset className="fieldset">
                             <label className="label">Email</label>
                             <input type="email" name='email' className="input" placeholder="Email" />
-                            <label className="label">Password</label>
-                            <input type="password" name='password' className="input" placeholder="Password" />
+                            <div className="relative">
+                                <label className="label text-semibold text-[16px]">
+                                    Password
+                                </label>
+                                <input
+                                    type={show ? "text" : "password"}
+                                    name="password"
+                                    placeholder="Password"
+                                    className="input"
+                                />
+                                <span
+                                    onClick={() => setShow(!show)}
+                                    className="absolute right-6 top-9 cursor-pointer z-50"
+                                >
+                                    {show ? <IoEyeOff size={20} /> : <FaEye size={20} />}
+                                </span>
+                            </div>
                             <div><a className="link link-hover">Forgot password?</a></div>
                             <button type='submit' className="btn btn-neutral rounded-md mt-4 text-[16px] font-semibold hover:text-black hover:bg-gray-100 transition-colors">Login</button>
                             <p className='flex flex-inline gap-3 font-semibold text-[14px] mt-2'>Don't have an account?
