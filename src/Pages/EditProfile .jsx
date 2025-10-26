@@ -1,13 +1,14 @@
-import React, { use, useState } from "react";
-import { updateProfile } from "firebase/auth";
+import React, { useContext, useState } from "react";
+import { getAuth, reload, updateProfile } from "firebase/auth";
 import { Link, useNavigate } from "react-router";
 import toast from "react-hot-toast";
 import { AuthContext } from "../Contexts/AuthContext/AuthContext";
 
 const EditProfile = () => {
 
-    const { user } = use(AuthContext);
+    const { user, setUser } = useContext(AuthContext);
     const navigate = useNavigate();
+    const auth = getAuth();
 
     const [name, setName] = useState(user?.displayName || "");
     const [photoURL, setPhotoURL] = useState(user?.photoURL || "");
@@ -16,9 +17,12 @@ const EditProfile = () => {
         e.preventDefault();
         try {
             await updateProfile(user, { displayName: name, photoURL });
+            await reload(auth.currentUser);
+            setUser(auth.currentUser);
             toast.success("Profile Edited Successfully!");
-            navigate('/profile')
-        } catch {
+            navigate('/profile');
+        } catch (err) {
+            console.log(err);
             toast.error("Failed to Edit Profile");
         }
     };

@@ -3,10 +3,11 @@ import { Link, useNavigate } from 'react-router';
 import { AuthContext } from '../Contexts/AuthContext/AuthContext';
 import toast from 'react-hot-toast';
 import { DotLoader } from 'react-spinners';
+import { FcGoogle } from 'react-icons/fc';
 
 const Register = () => {
 
-    const { createUser, updateProfileFunc, setUser, loading } = use(AuthContext);
+    const { createUser, updateProfileFunc, userSignInWithGoogle, setUser, loading } = use(AuthContext);
     const navigate = useNavigate();
 
     const handleCreateUser = (e) => {
@@ -39,7 +40,19 @@ const Register = () => {
             .catch((error) => {
                 toast.error(error);
             });
+    }
 
+    const handleGoogleSignin = () => {
+        userSignInWithGoogle()
+            .then((userCredential) => {
+                toast.success('You Successfully Logged In SWAPSKILL');
+                console.log(userCredential.user);
+                setUser(userCredential.user);
+                navigate(location.state || '/');
+            })
+            .catch((error) => {
+                toast.error(error);
+            });
     }
 
     return (
@@ -62,9 +75,24 @@ const Register = () => {
                                     <Link to='/auth/login' className='text-red-500 underline'>Login</Link>
                                 </p>
                             </div>
-                            <button type='submit' className="btn btn-neutral mt-4">Register</button>
+                            <button type='submit' className="btn btn-neutral mt-4 text-[16px] font-semibold hover:text-black hover:bg-gray-100 transition-colors">Register</button>
                         </fieldset>
                     </form>
+                    {/* Divider */}
+                    <div className="flex items-center justify-center gap-2 my-2">
+                        <div className="h-px w-16 bg-black"></div>
+                        <span className="text-[16px] text-black">or continue with</span>
+                        <div className="h-px w-16 bg-black"></div>
+                    </div>
+
+                    {/* Google Signin */}
+                    <button
+                        type="button"
+                        onClick={handleGoogleSignin}
+                        className="flex items-center justify-center gap-3 btn btn-neutral mt-4 text-[16px] px-5 py-2 rounded-md w-full font-semibold hover:text-black hover:bg-gray-100 transition-colors cursor-pointer"
+                    >
+                        <FcGoogle size={20}></FcGoogle> Google
+                    </button>
                 </div>
             </div>
         </div>

@@ -2,9 +2,10 @@ import React, { use } from 'react';
 import { Link, NavLink } from 'react-router';
 import './Navbar.css'
 import logo from '../../../assets/logo4.png'
-// import userImg from '../../../assets/userIcon.png'
+import userImg from '../../../assets/userIcon.png'
 import { AuthContext } from '../../../Contexts/AuthContext/AuthContext';
 import toast from 'react-hot-toast';
+import { DotLoader } from 'react-spinners';
 
 const Navbar = () => {
 
@@ -51,7 +52,7 @@ const Navbar = () => {
                     user ?
                         <div className="navbar-end gap-4">
                             <button className="" popoverTarget="popover-1" style={{ anchorName: "--anchor-1" }}>
-                                <img className='w-14 h-14 rounded-full' src={user.photoURL} alt="" />
+                                <img className='w-14 h-14 rounded-full' src={user.photoURL || userImg} alt="" />
                             </button>
                             <div className="dropdown menu w-52 rounded-box bg-base-100 shadow-sm"
                                 popover="auto" id="popover-1" style={{ positionAnchor: "--anchor-1" }}>
