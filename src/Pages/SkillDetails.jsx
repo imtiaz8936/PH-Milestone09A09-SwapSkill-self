@@ -33,8 +33,6 @@ const SkillDetails = () => {
             <title>Skill-Details</title>
             <div className="flex items-center justify-center py-10 px-5">
                 <div className="max-w-4xl w-full bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col md:flex-row">
-
-                    {/* Image Section */}
                     <div className="md:w-1/2">
                         <img
                             src={skill.image}
@@ -42,8 +40,6 @@ const SkillDetails = () => {
                             className="w-full h-64 md:h-full object-cover"
                         />
                     </div>
-
-                    {/* Details Section */}
                     <div className="md:w-1/2 p-6 flex flex-col justify-between">
                         <div>
                             <h2 className="text-2xl font-bold text-gray-800 mb-2">{skill.skillName}</h2>
@@ -69,8 +65,6 @@ const SkillDetails = () => {
 
 
                         </div>
-
-                        {/* Button Section */}
                         <button disabled={isAddedToLocalStorage} onClick={() => setSkillBookingForm(true)} className={`mt-6 bg-indigo-600 hover:bg-indigo-700 py-2 px-4 rounded-xl transition duration-300
                             ${isAddedToLocalStorage ? 'text-black disabled:blur-[0.3px] disabled:opacity-[0.8] disabled:cursor-not-allowed' : 'text-white'}`}>
                             {isAddedToLocalStorage ? 'Booked' : 'Book Now'}

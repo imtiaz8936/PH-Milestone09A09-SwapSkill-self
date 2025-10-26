@@ -15,7 +15,6 @@ const ShowBookedSkills = ({ skill, setBookedSkills }) => {
 
     return (
         <div className="w-full bg-white rounded-lg shadow-md p-4 flex flex-col sm:flex-row items-center sm:items-center gap-4">
-            {/* Image */}
             <div className="shrink-0">
                 <img
                     src={image}
@@ -23,8 +22,6 @@ const ShowBookedSkills = ({ skill, setBookedSkills }) => {
                     className="w-28 h-28 sm:w-32 sm:h-32 object-cover rounded-lg"
                 />
             </div>
-
-            {/* Skill info */}
             <div className="flex-1 text-center sm:text-left">
                 <h2 className="text-xl font-semibold">{skillName}</h2>
                 <p className="text-gray-500 text-sm mt-1">{category}</p>
@@ -38,8 +35,6 @@ const ShowBookedSkills = ({ skill, setBookedSkills }) => {
                     ${price} / session
                 </p>
             </div>
-
-            {/* Unbook button — right side vertically centered */}
             <div className="shrink-0 self-center sm:self-auto sm:ml-auto">
                 <button
                     onClick={handleUnBookSkill}

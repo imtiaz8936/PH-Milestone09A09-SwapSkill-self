@@ -13,9 +13,9 @@ const SwiperSlider = () => {
                 centeredSlides={true}
                 slidesPerView={1}
                 loop={true}
-                speed={1000} // smooth transition speed
+                speed={1000}
                 autoplay={{
-                    delay: 2000, // no pause between slides
+                    delay: 2000,
                     disableOnInteraction: false,
                     pauseOnMouseEnter: true,
                 }}
@@ -23,13 +23,13 @@ const SwiperSlider = () => {
                     clickable: true,
                 }}
                 navigation={true}
-                allowTouchMove={false} // disable manual dragging (optional)
+                allowTouchMove={false}
                 modules={[Autoplay, Pagination, Navigation]}
                 className="mySwiper h-full"
             >
                 <SwiperSlide>
                     <img
-                        src="https://img.daisyui.com/images/stock/photo-1665553365602-b2fb8e5d1707.webp"
+                        src="https://i.ibb.co.com/tT0GF4wZ/imagen-3.webp"
                         alt="Slide 1"
                         className="w-full h-full object-cover"
                     />
@@ -37,7 +37,7 @@ const SwiperSlider = () => {
 
                 <SwiperSlide>
                     <img
-                        src="https://img.daisyui.com/images/stock/photo-1414694762283-acccc27bca85.webp"
+                        src="https://i.ibb.co.com/sdHfx54d/istockphoto-1399044387-612x612.jpg"
                         alt="Slide 2"
                         className="w-full h-full object-cover"
                     />
@@ -45,7 +45,7 @@ const SwiperSlider = () => {
 
                 <SwiperSlide>
                     <img
-                        src="https://img.daisyui.com/images/stock/photo-1609621838510-5ad474b7d25d.webp"
+                        src="https://i.ibb.co.com/nN6M6rfv/5-DM37553-scaled.jpg"
                         alt="Slide 3"
                         className="w-full h-full object-cover"
                     />

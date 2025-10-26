@@ -77,14 +77,11 @@ const Login = () => {
                             </p>
                         </fieldset>
                     </form>
-                    {/* Divider */}
                     <div className="flex items-center justify-center gap-2 my-2">
                         <div className="h-px w-16 bg-black"></div>
                         <span className="text-[16px] text-black">or continue with</span>
                         <div className="h-px w-16 bg-black"></div>
                     </div>
-
-                    {/* Google Signin */}
                     <button
                         type="button"
                         onClick={handleGoogleSignin}

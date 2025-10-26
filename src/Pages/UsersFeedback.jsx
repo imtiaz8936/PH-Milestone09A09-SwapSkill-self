@@ -32,7 +32,7 @@ const UsersFeedback = () => {
     return (
         <section className="w-full py-16 px-6 md:px-12">
             <div className="max-w-7xl mx-auto text-center">
-                <h2 className="text-5xl font-bold mb-10 text-gray-800">
+                <h2 className="text-4xl md:text-5xl lg:text-5xl font-bold mb-10 text-gray-800">
                     Users Feedback
                 </h2>
 

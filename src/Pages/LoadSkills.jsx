@@ -10,7 +10,7 @@ const LoadSkills = () => {
     return (
         <div className='max-w-7xl mx-auto px-4 md:px-4 lg:px-0'>
             <div className='text-center my-10'>
-                <h1 className='font-bold text-5xl mb-4'>Explore Popular Skills</h1>
+                <h1 className='text-4xl md:text-5xl lg:text-5xl font-bold mb-4'>Explore Popular Skills</h1>
             </div>
 
             <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 place-items-center'>
