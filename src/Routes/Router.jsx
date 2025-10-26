@@ -6,7 +6,7 @@ import Register from "../Pages/Register";
 import Login from "../Pages/Login";
 import PrivateRoute from "./PrivateRoute";
 import SkillDetails from "../Pages/skillDetails";
-import BookedSkills from "../Pages/BookedSkills";
+import BookedSkill from "../Pages/BookedSkill";
 
 export const router = createBrowserRouter([
     {
@@ -32,7 +32,7 @@ export const router = createBrowserRouter([
             {
                 path: '/booked-skills',
                 element: <PrivateRoute>
-                    <BookedSkills></BookedSkills>
+                    <BookedSkill></BookedSkill>
                 </PrivateRoute>
             },
             {

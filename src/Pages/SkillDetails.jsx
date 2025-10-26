@@ -1,25 +1,22 @@
 import React, { use } from 'react';
-import { CiStar } from 'react-icons/ci';
 import { useParams } from 'react-router';
+import { bookSkill } from '../Utils/LocalStorage';
+import toast from 'react-hot-toast';
+import { FaStar } from 'react-icons/fa';
 
 
 const skillsPromise = fetch('../skillSwap.json').then(res => res.json());
 
 const SkillDetails = () => {
     const skills = use(skillsPromise);
-    const {id} = useParams();
+    const { id } = useParams();
     const skill = skills.find(sk => sk.skillId === Number(id));
-    // const skill = {
-    //     skillName: "Beginner Guitar Lessons",
-    //     providerName: "Alex Martin",
-    //     providerEmail: "alex@skillswap.com",
-    //     price: 20,
-    //     rating: 4.8,
-    //     slotsAvailable: 3,
-    //     description: "Acoustic guitar classes for complete beginners.",
-    //     image: "https://i.postimg.cc/example1.png",
-    //     category: "Music"
-    // };
+
+    const handleBooking = () => {
+        bookSkill(skill);
+        toast.success(`You Successfully Booked ${skill.skillName} Skill`);
+    }
+
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-gray-50 py-10 px-5">
@@ -42,8 +39,8 @@ const SkillDetails = () => {
 
                         <p className="text-gray-600 mb-4">{skill.description}</p>
 
-                        <div className="flex items-center mb-3">
-                            <CiStar className="text-yellow-400 fill-yellow-400 mr-1 w-5 h-5" />
+                        <div className="flex items-center mb-2">
+                            <FaStar className="text-yellow-400 fill-yellow-400 mr-1 w-4 h-4" />
                             <span className="text-gray-800 font-medium">{skill.rating}</span>
                         </div>
 
@@ -58,13 +55,11 @@ const SkillDetails = () => {
                             <span className="font-semibold">Slots Available:</span> {skill.slotsAvailable}
                         </p>
 
-                        <p className="text-xl font-semibold text-indigo-600 mt-3">
-                            ${skill.price} / session
-                        </p>
+                        
                     </div>
 
                     {/* Button Section */}
-                    <button className="mt-6 bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-xl transition duration-300">
+                    <button onClick={handleBooking} className="mt-6 bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-xl transition duration-300">
                         Book Now
                     </button>
                 </div>
