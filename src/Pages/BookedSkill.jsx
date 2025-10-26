@@ -15,7 +15,7 @@ const BookedSkill = () => {
         <p className='text-[#939fa9] text-xl px-3 md:px-0 lg:px-0'>Explore All Trending Skills on the SwapSkill developed by us</p>
       </div>
 
-      <div className="space-y-5">
+      <div className="space-y-6">
         {
           bookedSkills.map(skill => <ShowBookedSkills key={skill.skillId} skill={skill}
             setBookedSkills={setBookedSkills}></ShowBookedSkills>)
