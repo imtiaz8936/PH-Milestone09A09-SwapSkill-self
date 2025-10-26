@@ -17,8 +17,13 @@ const BookedSkill = () => {
 
       <div className="space-y-6">
         {
-          bookedSkills.map(skill => <ShowBookedSkills key={skill.skillId} skill={skill}
-            setBookedSkills={setBookedSkills}></ShowBookedSkills>)
+          bookedSkills.length ?
+            bookedSkills.map(skill => <ShowBookedSkills key={skill.skillId} skill={skill}
+              setBookedSkills={setBookedSkills}></ShowBookedSkills>)
+            :
+            <div className='text-center mt-24 mb-36'>
+              <p className='text-[#939fa9] font-bold text-5xl'>No Booking Done Yet</p>
+            </div>
         }
       </div>
     </div>

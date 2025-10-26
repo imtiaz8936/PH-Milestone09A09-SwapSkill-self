@@ -1,30 +1,28 @@
 import React, { useContext, useState } from "react";
-import { getAuth, reload, updateProfile } from "firebase/auth";
 import { Link, useNavigate } from "react-router";
 import toast from "react-hot-toast";
 import { AuthContext } from "../Contexts/AuthContext/AuthContext";
 
 const EditProfile = () => {
 
-    const { user, setUser } = useContext(AuthContext);
+    const { user, setUser, editUserProfile } = useContext(AuthContext);
     const navigate = useNavigate();
-    const auth = getAuth();
 
     const [name, setName] = useState(user?.displayName || "");
     const [photoURL, setPhotoURL] = useState(user?.photoURL || "");
 
     const handleUpdateProfile = async (e) => {
         e.preventDefault();
-        try {
-            await updateProfile(user, { displayName: name, photoURL });
-            await reload(auth.currentUser);
-            setUser(auth.currentUser);
-            toast.success("Profile Edited Successfully!");
-            navigate('/profile');
-        } catch (err) {
-            console.log(err);
-            toast.error("Failed to Edit Profile");
-        }
+        editUserProfile({ displayName: name, photoURL })
+            .then(() => {
+                setUser({ ...user, displayName: name, photoURL });
+                toast.success("Profile Edited Successfully!");
+                navigate('/profile');
+            })
+            .catch(() => {
+                toast.error("Failed to Edit Profile!");
+                setUser(user);
+            });
     };
 
     return (

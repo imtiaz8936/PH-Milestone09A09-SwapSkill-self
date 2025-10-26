@@ -15,7 +15,6 @@ const AuthProvider = ({ children }) => {
 
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
-    console.log(user);
 
     const createUser = (email, password) => {
         setLoading(true);
@@ -46,6 +45,10 @@ const AuthProvider = ({ children }) => {
         return signOut(auth);
     }
 
+    const editUserProfile = (updatedData) => {
+        return updateProfile(auth.currentUser, updatedData);
+    };
+
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
             setUser(currentUser);
@@ -66,8 +69,8 @@ const AuthProvider = ({ children }) => {
         userLogin,
         userLogout,
         userSignInWithGoogle,
+        editUserProfile,
     }
-
 
     return (
         <AuthContext value={authInfo}>

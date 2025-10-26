@@ -1,6 +1,6 @@
 import React, { use, useState } from 'react';
 import { Link, useParams } from 'react-router';
-import { bookSkill } from '../Utils/LocalStorage';
+import { bookSkill, loadBookedSkills } from '../Utils/LocalStorage';
 import toast from 'react-hot-toast';
 import { FaStar } from 'react-icons/fa';
 
@@ -13,6 +13,8 @@ const SkillDetails = () => {
     const skills = use(skillsPromise);
     const { id } = useParams();
     const skill = skills.find(sk => sk.skillId === Number(id));
+    const isAddedToLocalStorage = loadBookedSkills().some(sk => sk.skillId === Number(id));
+    console.log(isAddedToLocalStorage);
 
 
     const handleBooking = () => {
@@ -69,8 +71,9 @@ const SkillDetails = () => {
                         </div>
 
                         {/* Button Section */}
-                        <button onClick={() => setSkillBookingForm(true)} className="mt-6 bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-xl transition duration-300">
-                            Book Now
+                        <button disabled={isAddedToLocalStorage} onClick={() => setSkillBookingForm(true)} className={`mt-6 bg-indigo-600 hover:bg-indigo-700 py-2 px-4 rounded-xl transition duration-300
+                            ${isAddedToLocalStorage ? 'text-black disabled:blur-[0.3px] disabled:opacity-[0.8] disabled:cursor-not-allowed' : 'text-white'}`}>
+                            {isAddedToLocalStorage ? 'Booked' : 'Book Now'}
                         </button>
                     </div>
                 </div>

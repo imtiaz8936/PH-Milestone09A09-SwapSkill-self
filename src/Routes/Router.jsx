@@ -8,6 +8,7 @@ import PrivateRoute from "./PrivateRoute";
 import SkillDetails from "../Pages/skillDetails";
 import BookedSkill from "../Pages/BookedSkill";
 import EditProfile from "../Pages/EditProfile ";
+import ErrorPage from "../Pages/ErrorPage";
 
 export const router = createBrowserRouter([
     {
@@ -55,6 +56,6 @@ export const router = createBrowserRouter([
     },
     {
         path: '/*',
-        element: <div>Invalid Route</div>
+        Component: ErrorPage
     }
 ])

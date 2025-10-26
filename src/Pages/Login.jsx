@@ -11,7 +11,6 @@ const Login = () => {
 
     const [show, setShow] = useState(false);
     const { userLogin, setUser, userSignInWithGoogle } = use(AuthContext);
-    // console.log(authInfo);
     const location = useLocation();
     const navigate = useNavigate();
 
